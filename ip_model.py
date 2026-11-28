@@ -3,15 +3,12 @@ import ipaddress
 
 class IpInfo:
     """
-    Classe représentant les informations d'une adresse IP publique (IPv4 ou IPv6).
-    Respecte le principe d'encapsulation de la Programmation Orientée Objet (POO).
+    Classe représentant les informations détaillées d'une adresse IPv4 ou IPv6.
+    Respecte le principe d'encapsulation (POO).
     """
 
-    def __init__(self, ip, city="Inconnue", region="Inconnue", country="Inconnu", 
+    def __init__(self, ip, city="Inconnue", region="Inconnue", country="Inconnu",
                  isp="Inconnu", timezone="Inconnu", lat=None, lon=None):
-        """
-        Initialise un nouvel objet IpInfo avec des attributs privés.
-        """
         self.__ip = ip
         self.__version = self.__detect_ip_version(ip)
         self.__city = city
@@ -23,16 +20,12 @@ class IpInfo:
         self.__lon = lon
 
     def __detect_ip_version(self, ip_str):
-        """
-        Méthode privée pour détecter automatiquement si l'adresse est IPv4 ou IPv6.
-        """
         try:
-            ip_obj = ipaddress.ip_address(ip_str)
+            ip_obj = ipaddress.ip_address(str(ip_str).strip())
             return f"IPv{ip_obj.version}"
         except ValueError:
             return "Format IP invalide"
 
-    # --- Getters (Accesseurs) pour respecter l'encapsulation ---
     @property
     def ip(self):
         return self.__ip
@@ -62,14 +55,14 @@ class IpInfo:
         return self.__timezone
 
     @property
-    def coordinates(self):
-        return (self.__lat, self.__lon)
+    def latitude(self):
+        return self.__lat
 
-    # --- Méthodes d'affichage et de conversion ---
+    @property
+    def longitude(self):
+        return self.__lon
+
     def to_dict(self):
-        """
-        Convertit l'objet en dictionnaire (utile pour un export JSON).
-        """
         return {
             "ip": self.__ip,
             "version": self.__version,
@@ -83,9 +76,6 @@ class IpInfo:
         }
 
     def __str__(self):
-        """
-        Formate l'affichage de l'objet lorsque l'on fait print(objet_ip).
-        """
         return (
             f"\n=== Informations Adresse IP ({self.__version}) ===\n"
             f"Adresse IP   : {self.__ip}\n"
@@ -95,12 +85,3 @@ class IpInfo:
             f"Coordonnées  : {self.__lat}, {self.__lon}\n"
             f"=========================================="
         )
-
-
-# Bloc de test unitaire (exécuté quand on lance directement ce fichier)
-if __name__ == "__main__":
-    test_ipv4 = IpInfo("8.8.8.8", "Mountain View", "California", "United States", "Google LLC", "America/Los_Angeles", 37.386, -122.0838)
-    print(test_ipv4)
-
-    test_ipv6 = IpInfo("2001:4860:4860::8888", "Mountain View", "California", "United States", "Google LLC")
-    print(test_ipv6)
