@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorateur d'Adresses IPv4 / IPv6</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 40px; }
+        .container { max-width: 760px; margin: auto; }
+        h1 { text-align: center; color: #049fd9; }
+        .grid { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 25px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); flex: 1; min-width: 290px; }
+        .card h3 { margin-top: 0; color: #333; }
+        input[type="text"] { width: 92%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background-color: #049fd9; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #037ba8; }
+        .btn-local { background-color: #28a745; }
+        .btn-local:hover { background-color: #218838; }
+        .result-box { background: white; margin-top: 25px; padding: 20px; border-radius: 8px; border-left: 5px solid #049fd9; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .error { color: #d9534f; font-weight: bold; margin-top: 15px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌐 Explorateur d'Adresses IPv4 / IPv6</h1>
+
+    <div class="grid">
+        <!-- OPTION 1 -->
+        <div class="card">
+            <h3>🔍 Option 1 : Rechercher une adresse IP</h3>
+            <p>Si vous avez une adresse IPv4 ou IPv6 et souhaitez obtenir ses informations :</p>
+            <form method="POST" action="/">
+                <input type="hidden" name="action" value="custom_ip">
+                <input type="text" name="ip_input" placeholder="Ex: 8.8.8.8 ou 2001:4860:4860::8888" required>
+                <button type="submit">Analyser cette IP</button>
+            </form>
+        </div>
+
+        <!-- OPTION 2 -->
+        <div class="card">
+            <h3>💻 Option 2 : Détecter ma machine</h3>
+            <p>Donnez-moi l'accès pour détecter automatiquement l'adresse IP publique de votre machine :</p>
+            <form method="POST" action="/">
+                <input type="hidden" name="action" value="local_ip">
+                <label style="display:block; margin: 12px 0; font-size: 14px;">
+                    <input type="checkbox" required> J'autorise la détection de mon IP publique
+                </label>
+                <button type="submit" class="btn-local">Autoriser et détecter mon IP</button>
+            </form>
+        </div>
+    </div>
+
+    {% if error %}
+        <div class="error">⚠️ {{ error }}</div>
+    {% endif %}
+
+    {% if ip_data %}
+        <div class="result-box">
+            <h3>✅ Résultats pour {{ ip_data.ip }} ({{ ip_data.version }})</h3>
+            <ul>
+                <li><strong>Adresse IP :</strong> {{ ip_data.ip }}</li>
+                <li><strong>Version :</strong> {{ ip_data.version }}</li>
+                <li><strong>Ville / Région :</strong> {{ ip_data.city }}, {{ ip_data.region }}</li>
+                <li><strong>Pays :</strong> {{ ip_data.country }}</li>
+                <li><strong>Fournisseur (ISP) :</strong> {{ ip_data.isp }}</li>
+                <li><strong>Fuseau horaire :</strong> {{ ip_data.timezone }}</li>
+                <li><strong>Coordonnées GPS :</strong> {{ ip_data.latitude }}, {{ ip_data.longitude }}</li>
+            </ul>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
